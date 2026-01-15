@@ -2,20 +2,20 @@ export const BRAND_NAME = "Thanh Tuyền Spa & Beauty";
 export const BRAND_TAGLINE = "Nơi Vẻ Đẹp Thăng Hoa";
 
 export const CONTACT_INFO = {
-    address: "123 Đường ABC, Quận 1, TP. Hồ Chí Minh",
-    phone: "090 123 4567",
+    address: "Phường Tam Kỳ, Thành Phố Đà Nẵng",
+    phone: "0966 941 945",
     email: "contact@thanhtuyenspa.com",
     workingHours: "09:00 - 20:00 (Hàng ngày)",
 };
 
 export const SOCIAL_LINKS = {
-    facebook: "https://facebook.com/thanhtuyenspa",
+    facebook: "https://www.facebook.com/tuyen.tran.1993",
     instagram: "https://instagram.com/thanhtuyenspa",
-    zalo: "https://zalo.me/0901234567",
+    zalo: "https://zalo.me/0966941945",
 };
 
 export const NAVIGATION_LINKS = [
-    { name: "Trang chủ", href: "/" },
+    { name: "Trang chủ", href: "/home" },
     { name: "Dịch vụ", href: "/services" },
     { name: "Về chúng tôi", href: "/about" },
     { name: "Liên hệ", href: "/contact" },
@@ -59,9 +59,9 @@ export const FEATURED_SERVICES = [
 ];
 
 export const SPA_GALLERY = [
-    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=2070",
-    "https://images.unsplash.com/photo-1600334129128-f85237472467?auto=format&fit=crop&q=80&w=2070",
-    "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&q=80&w=2070",
-    "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&q=80&w=2070",
-    "https://images.unsplash.com/photo-1512290923902-8a9f81dc2069?auto=format&fit=crop&q=80&w=2070",
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1000",
+    "https://images.unsplash.com/photo-1600334129128-f85237472467?w=1000",
+    "https://images.unsplash.com/photo-1512290923902-8a9f81dc2069?w=1000",
+    "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1000",
+    "https://images.unsplash.com/photo-1519415510236-85592ac59c97?w=1000",
 ];

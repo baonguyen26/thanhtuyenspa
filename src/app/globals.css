@@ -12,6 +12,17 @@
 
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-be-vietnam);
+  --font-allura: var(--font-allura);
+  --font-poiret: var(--font-poiret);
+}
+
+.logo-gold-glow {
+  color: #C5A059;
+  text-shadow: 0 0 10px rgba(197, 160, 89, 0.3), 0 0 20px rgba(197, 160, 89, 0.1);
+  background: linear-gradient(135deg, #C5A059 0%, #F5E6CA 50%, #C5A059 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 :root {

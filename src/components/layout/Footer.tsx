@@ -8,10 +8,15 @@ export function Footer() {
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
                 {/* Brand Section */}
                 <div className="space-y-6">
-                    <Link href="/">
-                        <h2 className="text-2xl font-serif font-bold tracking-tighter">
-                            THANH <span className="text-brand-gold">TUYỀN</span>
-                        </h2>
+                    <Link href="/" className="inline-block">
+                        <div className="flex flex-col items-center">
+                            <span className="text-4xl font-allura logo-gold-glow leading-[0.8] py-2">
+                                Thanh Tuyền
+                            </span>
+                            <span className="text-[10px] font-poiret tracking-[0.4em] logo-gold-glow font-bold uppercase mt-1">
+                                SPA BEAUTY
+                            </span>
+                        </div>
                     </Link>
                     <p className="text-zinc-400 leading-relaxed font-light">
                         Tận tâm chăm sóc vẻ đẹp Việt. Chúng tôi mang đến những liệu trình spa cao cấp kết hợp tinh hoa truyền thống và công nghệ hiện đại.
@@ -73,7 +78,7 @@ export function Footer() {
             </div>
 
             <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/10 text-center text-zinc-500 text-sm">
-                <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
+                <p>© {new Date().getFullYear()} {BRAND_NAME}. Bản quyền được bảo lưu.</p>
             </div>
         </footer>
     );
