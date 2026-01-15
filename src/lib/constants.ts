@@ -57,3 +57,11 @@ export const FEATURED_SERVICES = [
         category: "massage",
     },
 ];
+
+export const SPA_GALLERY = [
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=2070",
+    "https://images.unsplash.com/photo-1600334129128-f85237472467?auto=format&fit=crop&q=80&w=2070",
+    "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&q=80&w=2070",
+    "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&q=80&w=2070",
+    "https://images.unsplash.com/photo-1512290923902-8a9f81dc2069?auto=format&fit=crop&q=80&w=2070",
+];
