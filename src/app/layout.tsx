@@ -36,6 +36,7 @@ export default function RootLayout({
       <body
         className={`${playfair.variable} ${beVietnam.variable} font-sans antialiased`}
       >
+        <div className="noise-overlay" aria-hidden="true" />
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-grow">
