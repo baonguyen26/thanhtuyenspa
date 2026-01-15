@@ -1,221 +1,204 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight, Star, CheckCircle2, Phone, Calendar } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, Sparkles, Play } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { FEATURED_SERVICES, BRAND_TAGLINE, CONTACT_INFO } from "@/lib/constants";
+import { HeroScene } from "@/components/three/HeroScene";
+import { FEATURED_SERVICES, BRAND_NAME, CONTACT_INFO } from "@/lib/constants";
+import Image from "next/image";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col w-full">
-      {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=2070"
-            alt="Spa Atmosphere"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
-        </div>
+  const { scrollYProgress } = useScroll();
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -200]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, 200]);
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center text-white">
+  return (
+    <div className="bg-brand-white selection:bg-brand-gold selection:text-white overflow-hidden">
+      {/* Hero Section - Bold & Unconventional */}
+      <section className="relative min-h-screen flex items-center justify-center bg-brand-black pt-20">
+        <HeroScene />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full h-full flex flex-col items-center text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1, ease: "easeOut" }}
           >
-            <h2 className="text-brand-gold font-serif text-xl md:text-2xl mb-4 tracking-[0.2em] uppercase">
-              {BRAND_TAGLINE}
-            </h2>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-8 leading-tight">
-              Đánh Thức Vẻ Đẹp <br />
-              <span className="gold-text-gradient">Tiềm Ẩn</span>
-            </h1>
-            <p className="text-lg md:text-xl text-zinc-200 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
-              Trải nghiệm liệu trình chăm sóc sắc đẹp và thư giãn tâm hồn tại không gian sang trọng bậc nhất.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="w-full sm:w-auto">
-                <Link href="/booking" className="flex items-center">
-                  Đặt lịch ngay <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-              </Button>
-              <Button variant="outline" size="lg" className="w-full sm:w-auto border-white text-white hover:bg-white hover:text-brand-black">
-                <Link href="/services">Xem dịch vụ</Link>
-              </Button>
-            </div>
+            <span className="inline-block px-4 py-1.5 rounded-full border border-brand-gold/30 text-brand-gold text-xs font-bold uppercase tracking-[0.4em] mb-8 bg-brand-gold/5 backdrop-blur-sm">
+              Thanh Tuyền Spa & Beauty
+            </span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.2 }}
+            className="text-[12vw] md:text-[8vw] font-serif font-black leading-[0.85] tracking-tighter text-white mb-10 mix-blend-difference"
+          >
+            VẺ ĐẸP <br />
+            <span className="gold-text-gradient italic">THĂNG HOA</span>
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 1 }}
+            className="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6"
+          >
+            <Button size="lg" className="px-10 py-8 text-lg rounded-full shadow-[0_0_30px_rgba(197,160,89,0.3)]">
+              <Link href="/booking" className="flex items-center">
+                Khám phá ngay <ArrowRight className="ml-2 w-6 h-6" />
+              </Link>
+            </Button>
+            <button className="flex items-center group text-white/60 hover:text-white transition-colors">
+              <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mr-3 group-hover:border-brand-gold transition-colors">
+                <Play className="w-4 h-4 text-brand-gold ml-1" />
+              </div>
+              <span className="text-sm font-bold uppercase tracking-widest">Xem Phim Ngắn</span>
+            </button>
           </motion.div>
         </div>
 
-        {/* Floating element for scroll indicator */}
         <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50"
+          style={{ y: y1 }}
+          className="absolute -bottom-20 -left-20 text-[25vw] font-serif font-black text-white/5 pointer-events-none select-none whitespace-nowrap"
         >
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-brand-gold rounded-full" />
-          </div>
+          PREMIUM SPA
         </motion.div>
       </section>
 
-      {/* Featured Services Section */}
-      <section className="py-24 px-6 bg-brand-white">
-        <div className="max-w-7xl mx-auto text-center mb-16">
-          <h2 className="text-brand-gold font-serif text-lg tracking-widest uppercase mb-4">Dịch vụ tại Thanh Tuyền</h2>
-          <h3 className="text-4xl md:text-5xl font-serif font-bold text-brand-black mb-6">Trải Nghiệm Đẳng Cấp</h3>
-          <p className="text-zinc-600 max-w-2xl mx-auto">
-            Chúng tôi tự hào mang đến những giải pháp chăm sóc toàn diện, từ gội đầu dưỡng sinh đến các liệu trình trẻ hóa da chuyên sâu.
-          </p>
+      {/* Featured Numbers Section */}
+      <section className="py-32 px-6 bg-brand-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 border-b border-zinc-100 pb-32">
+          <div className="space-y-4">
+            <div className="text-6xl font-serif font-bold text-brand-black">10+</div>
+            <p className="text-zinc-500 font-light leading-relaxed">Năm kinh nghiệm trong lĩnh vực chăm sóc sắc đẹp chuyên sâu tại TP.HCM</p>
+          </div>
+          <div className="space-y-4">
+            <div className="text-6xl font-serif font-bold text-brand-black">25k</div>
+            <p className="text-zinc-500 font-light leading-relaxed">Khách hàng đã tin tưởng và trải nghiệm dịch vụ tại Thanh Tuyền Spa.</p>
+          </div>
+          <div className="space-y-4">
+            <div className="text-6xl font-serif font-bold text-brand-black">100%</div>
+            <p className="text-zinc-500 font-light leading-relaxed">Dưỡng chất sử dụng được nhập khẩu chính hãng và kiểm định nghiêm ngặt.</p>
+          </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {FEATURED_SERVICES.map((service, index) => (
+      {/* Asymmetrical Services Section */}
+      <section className="py-32 bg-brand-cream relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+            <div className="max-w-2xl">
+              <h2 className="text-brand-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 flex items-center">
+                <Sparkles className="w-4 h-4 mr-2" /> Dịch vụ thượng lưu
+              </h2>
+              <h3 className="text-5xl md:text-7xl font-serif font-bold text-brand-black leading-tight">
+                Đánh thức <br /> giác quan.
+              </h3>
+            </div>
+            <p className="text-zinc-600 max-w-sm font-light italic border-l-2 border-brand-gold pl-6 py-2">
+              Mỗi liệu trình là một cuộc hành trình khám phá vẻ đẹp tiềm ẩn bên trong tâm hồn và thể chất của bạn.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+            {/* Large Card */}
             <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="glass-card rounded-2xl overflow-hidden group hover:shadow-2xl transition-all duration-500"
+              whileHover={{ y: -10 }}
+              className="md:col-span-12 lg:col-span-8 bg-brand-black rounded-[2.5rem] overflow-hidden relative group min-h-[500px]"
             >
-              <div className="relative h-64 overflow-hidden">
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute top-4 right-4 bg-brand-gold text-white px-4 py-1 rounded-full text-sm font-bold">
-                  {service.price}
-                </div>
-              </div>
-              <div className="p-8">
-                <h4 className="text-xl font-serif font-bold mb-3 text-brand-black group-hover:text-brand-gold transition-colors">
-                  {service.title}
-                </h4>
-                <p className="text-zinc-500 mb-6 font-light line-clamp-2 italic">
-                  &ldquo;{service.description}&rdquo;
-                </p>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-zinc-400 flex items-center">
-                    <Calendar className="w-4 h-4 mr-2" /> {service.duration}
-                  </span>
-                  <Link href="/booking" className="text-brand-gold font-bold flex items-center hover:translate-x-1 transition-transform">
-                    Đặt chỗ <ArrowRight className="ml-1 w-4 h-4" />
-                  </Link>
-                </div>
+              <Image
+                src={FEATURED_SERVICES[0].image}
+                alt={FEATURED_SERVICES[0].title}
+                fill
+                className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-black to-transparent" />
+              <div className="absolute bottom-12 left-12 right-12">
+                <span className="text-brand-gold font-bold uppercase tracking-widest text-xs mb-3 block">Chữ ký của Thanh Tuyền</span>
+                <h4 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6 leading-tight">{FEATURED_SERVICES[0].title}</h4>
+                <Button variant="outline" className="border-white text-white hover:bg-white hover:text-brand-black rounded-full">
+                  Tìm hiểu liệu trình <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
               </div>
             </motion.div>
-          ))}
-        </div>
 
-        <div className="mt-16 text-center">
-          <Button variant="outline" size="md">
-            <Link href="/services">Tất cả dịch vụ</Link>
-          </Button>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section className="py-24 px-6 bg-brand-black text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
-            <div className="relative z-10 rounded-2xl overflow-hidden aspect-[4/5] border-2 border-brand-gold/30">
-              <Image
-                src="https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?auto=format&fit=crop&q=80&w=2070"
-                alt="Spa Treatment"
-                fill
-                className="object-cover"
-              />
-            </div>
-            {/* Decorative elements */}
-            <div className="absolute -top-10 -left-10 w-40 h-40 bg-brand-gold/10 rounded-full blur-3xl z-0" />
-            <div className="absolute -bottom-10 -right-10 w-60 h-60 bg-brand-gold/5 rounded-full blur-3xl z-0" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            <h2 className="text-brand-gold font-serif text-lg tracking-widest uppercase">Về Thanh Tuyền</h2>
-            <h3 className="text-4xl md:text-5xl font-serif font-bold leading-tight">
-              Kiến Tạo <br /> Thập Kỷ Vẻ Đẹp
-            </h3>
-            <p className="text-zinc-400 text-lg font-light leading-relaxed">
-              Với hơn 10 năm kinh nghiệm trong ngành làm đẹp, Thanh Tuyền Spa & Beauty không chỉ là nơi bạn đến để thư giãn, mà còn là nơi giúp bạn tìm lại sự tự tin và rạng rỡ của chính mình.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {[
-                "Kỹ thuật viên chuyên nghiệp",
-                "Sản phẩm thảo dược cao cấp",
-                "Không gian thư giãn chuẩn 5 sao",
-                "Giá cả minh bạch & cạnh tranh"
-              ].map((item) => (
-                <div key={item} className="flex items-center space-x-3">
-                  <CheckCircle2 className="text-brand-gold w-6 h-6 flex-shrink-0" />
-                  <span className="text-sm font-medium">{item}</span>
+            {/* Small Cards */}
+            {FEATURED_SERVICES.slice(1).map((service, idx) => (
+              <motion.div
+                key={service.id}
+                whileHover={{ y: -10 }}
+                className="md:col-span-6 lg:col-span-4 bg-white rounded-[2rem] p-8 border border-zinc-100 shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-16 h-16 rounded-2xl bg-brand-cream flex items-center justify-center text-brand-gold mb-8">
+                    <Sparkles className="w-8 h-8" />
+                  </div>
+                  <h4 className="text-2xl font-serif font-bold text-brand-black mb-4">{service.title}</h4>
+                  <p className="text-zinc-500 font-light text-sm leading-relaxed">&ldquo;{service.description}&rdquo;</p>
                 </div>
-              ))}
-            </div>
-            <div className="pt-6">
-              <Button size="lg" variant="primary">
-                Tìm hiểu thêm
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Testimonials or Stats (Optional but recommended) */}
-      <section className="py-24 px-6 bg-brand-cream">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { label: "Khách hàng hài lòng", value: "5000+" },
-              { label: "Liệu trình đã thực hiện", value: "12,000+" },
-              { label: "Năm kinh nghiệm", value: "10+" },
-              { label: "Giải thưởng uy tín", value: "5" }
-            ].map((stat) => (
-              <div key={stat.label}>
-                <div className="text-4xl font-serif font-bold text-brand-black mb-2">{stat.value}</div>
-                <div className="text-zinc-500 text-sm uppercase tracking-widest">{stat.label}</div>
-              </div>
+                <div className="mt-12 flex justify-between items-center pt-6 border-t border-zinc-50">
+                  <span className="text-xl font-bold text-brand-black">{service.price}</span>
+                  <Link href="/booking" className="w-10 h-10 rounded-full bg-brand-black text-white flex items-center justify-center hover:bg-brand-gold transition-colors">
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Call to Action Section */}
-      <section className="py-24 px-6 text-center">
-        <div className="max-w-4xl mx-auto glass-card p-12 md:p-20 rounded-[3rem] border-brand-gold/30">
-          <Star className="w-12 h-12 text-brand-gold mx-auto mb-8 animate-pulse" />
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-brand-black mb-6">
-            Sẵn sàng để tỏa sáng?
-          </h2>
-          <p className="text-zinc-600 mb-10 text-lg">
-            Đừng để bản thân chờ đợi thêm. Hãy dành cho mình những giây phút thư giãn tuyệt vời nhất tại Thanh Tuyền.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Button size="lg">
-              <Link href="/booking">Đặt lịch hẹn ngay</Link>
+      {/* Luxury Statement */}
+      <section className="py-40 bg-white relative">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <motion.div
+            style={{ y: y2 }}
+            className="text-brand-gold/10 text-[15vw] font-serif font-black absolute inset-0 flex items-center justify-center -z-0 pointer-events-none"
+          >
+            LUXURY
+          </motion.div>
+          <div className="relative z-10">
+            <h2 className="text-4xl md:text-6xl font-serif font-bold text-brand-black leading-tight italic">
+              &ldquo;Vẻ đẹp không phải là sự hoàn hảo, mà là sự rạng rỡ từ bên trong tâm thái.&rdquo;
+            </h2>
+            <div className="w-20 h-1 bg-brand-gold mx-auto mt-12 mb-8" />
+            <p className="text-zinc-400 font-medium uppercase tracking-[0.5em]">Tâm Tình Từ Thanh Tuyền</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action - Unconventional */}
+      <section className="p-6 md:p-12 mb-12">
+        <div className="bg-brand-black rounded-[4rem] relative overflow-hidden p-12 md:p-32 text-center">
+          <div className="absolute top-0 left-0 w-full h-full opacity-30">
+            <Image
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=2070"
+              alt="Spa atmosphere"
+              fill
+              className="object-cover"
+            />
+          </div>
+          <div className="relative z-10 max-w-2xl mx-auto">
+            <h2 className="text-5xl md:text-7xl font-serif font-bold text-white mb-8">Sẵn lòng phục vụ bạn?</h2>
+            <p className="text-zinc-400 mb-12 text-lg font-light">
+              Hãy để chúng tôi chăm sóc và nuông chiều cơ thể bạn. Đặt lịch ngay hôm nay để nhận ưu đãi đặc biệt cho lần đầu trải nghiệm.
+            </p>
+            <Button size="lg" className="px-12 py-8 rounded-full text-xl gold-gradient border-none hover:scale-105 transition-transform">
+              <Link href="/booking">Đặt lịch trải nghiệm</Link>
             </Button>
-            <a href={`tel:${CONTACT_INFO.phone}`} className="flex items-center text-brand-black font-bold hover:text-brand-gold transition-colors">
-              <Phone className="mr-2 w-5 h-5" /> {CONTACT_INFO.phone}
-            </a>
+            <div className="mt-12 flex justify-center space-x-12">
+              <div className="text-center">
+                <p className="text-zinc-500 text-xs uppercase tracking-widest mb-2 font-bold">Hotline</p>
+                <p className="text-white font-bold">{CONTACT_INFO.phone}</p>
+              </div>
+              <div className="text-center">
+                <p className="text-zinc-500 text-xs uppercase tracking-widest mb-2 font-bold">Địa chỉ</p>
+                <p className="text-white font-bold">Quận 1, TP.HCM</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
