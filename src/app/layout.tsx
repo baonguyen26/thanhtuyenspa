@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Playfair_Display, Be_Vietnam_Pro, Allura, Poiret_One } from "next/font/google";
 import "./globals.css";
 import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/constants";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -49,9 +47,7 @@ export default function RootLayout({
         className={`${playfair.variable} ${beVietnam.variable} ${allura.variable} ${poiretOne.variable} font-sans antialiased`}
       >
         <div className="noise-overlay" aria-hidden="true" />
-        <div className="flex min-h-screen flex-col">
-          {children}
-        </div>
+        {children}
       </body>
     </html>
   );
